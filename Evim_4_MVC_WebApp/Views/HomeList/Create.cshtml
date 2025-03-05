@@ -1,0 +1,155 @@
+﻿@model Evim_4_MVC_WebApp.Models.HomeListViewModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_LayoutHomePage.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>HomeListViewModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <input asp-for="UserId" class="form-control" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Room" class="control-label"></label>
+                <input asp-for="Room" class="form-control" />
+                <span asp-validation-for="Room" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bathroom" class="control-label"></label>
+                <input asp-for="Bathroom" class="form-control" />
+                <span asp-validation-for="Bathroom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ImageUrl" class="control-label"></label>
+                <input asp-for="ImageUrl" class="form-control" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserPhone" class="control-label"></label>
+                <input asp-for="UserPhone" class="form-control" />
+                <span asp-validation-for="UserPhone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserEmail" class="control-label"></label>
+                <input asp-for="UserEmail" class="form-control" />
+                <span asp-validation-for="UserEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsLoan" /> @Html.DisplayNameFor(model => model.IsLoan)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsDiscount" /> @Html.DisplayNameFor(model => model.IsDiscount)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="NHoodName" class="control-label"></label>
+                <input asp-for="NHoodName" class="form-control" />
+                <span asp-validation-for="NHoodName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BuildingName" class="control-label"></label>
+                <input asp-for="BuildingName" class="form-control" />
+                <span asp-validation-for="BuildingName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Created" class="control-label"></label>
+                <input asp-for="Created" class="form-control" />
+                <span asp-validation-for="Created" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Updated" class="control-label"></label>
+                <input asp-for="Updated" class="form-control" />
+                <span asp-validation-for="Updated" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CityName" class="control-label"></label>
+                <input asp-for="CityName" class="form-control" />
+                <span asp-validation-for="CityName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SituationName" class="control-label"></label>
+                <input asp-for="SituationName" class="form-control" />
+                <span asp-validation-for="SituationName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VarietyName" class="control-label"></label>
+                <input asp-for="VarietyName" class="form-control" />
+                <span asp-validation-for="VarietyName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CountryName" class="control-label"></label>
+                <input asp-for="CountryName" class="form-control" />
+                <span asp-validation-for="CountryName" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="VarietyId" class="control-label"></label>
+                <select asp-for="VarietyId" class="form-control" asp-items="ViewBag.Varieties">
+                    <option value="">-- Seçiniz --</option>
+                </select>
+                <span asp-validation-for="VarietyId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="BuildingId" class="control-label"></label>
+                <select asp-for="BuildingId" class="form-control" asp-items="ViewBag.Buildings">
+                    <option value="">-- Seçiniz --</option>
+                </select>
+                <span asp-validation-for="BuildingId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SituationId" class="control-label"></label>
+                <select asp-for="SituationId" class="form-control" asp-items="ViewBag.Situations">
+                    <option value="">-- Seçiniz --</option>
+                </select>
+                <span asp-validation-for="SituationId" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

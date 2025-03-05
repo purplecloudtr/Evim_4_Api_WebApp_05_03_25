@@ -1,0 +1,609 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width" />
+	<title>@ViewBag.Title</title>
+	<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="~/css/site.css" rel="stylesheet" />
+	<link href="~/AspNetCoreMvc_Jwt_Bearer.styles.css" rel="stylesheet" />
+	<link href="~/css/lib/responsive.css" rel="stylesheet" />
+	<link href="~/css/lib/main.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar-rtl.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar-themes.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar-themes-rtl.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar-themes-dark.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar-themes-dark-rtl.css" rel="stylesheet" />
+	<link href="~/css/lib/sidebar-themes-light.css" rel="stylesheet" />
+</head>
+<body>
+	<header>
+		<nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light  border-4 box-shadow mb-3">
+			<div class="container-fluid">
+				<a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"></a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+						aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="navbar-collapse collapse d-sm-inline-flex justify-content-between has-yellow-background-color">
+					<ul class="navbar-nav flex-grow-1">
+						<li class="nav-item">
+							<button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Create", "HomeList")'">CREATE</button>
+						</li>
+						@* <li class="nav-item">
+                                <button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Privacy", "Home")'">Privacy</button>
+                            </li>
+                            <li class="nav-item">
+                                <button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Index", "Employee")'">Member List</button>
+                            </li>
+                            <li class="nav-item">
+                                <button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Create", "Employee")'">Create Member</button>
+                            </li> 
+                            <li class="nav-item">
+                                <button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Edit", "Employee")'">Update Member</button>
+                            </li>*@ 
+						<li class="nav-item">
+							<button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Index", "HomeList")'">INDEX</button>
+						</li>
+					</ul>
+
+					<form class="form-inline my-2 my-lg-0">
+						<input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+						<button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+					</form>
+
+				</div>
+			</div>
+		</nav>
+	</header>
+	<div class="container">
+		@* <nav class="sidebar sidebar-offcanvas" id="sidebar"> *@
+		<main role="main" class="pb-3">
+			<div class="row">
+				<div class="col-md-3">
+					<h2>Member Details</h2>
+				</div>
+				<div class="col-md-9">
+					@RenderBody()
+				</div>
+				<nav class="navbar navbar-expand-lg navbar-light bg-light">
+					@* class="sidebar sidebar-offcanvas" id="sidebar" *@
+					<div class="tech-btm" @* class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center border-bottom box-shadow" *@>
+					</div>
+				</nav>
+				<footer class="border-top footer text-muted">
+					<a class="sidebar-brand brand-logo" class="img-fluid" href="../HomeList/Index">
+						<img src="../wwwroot/assets/images/logo/PurpleCloud!.png" alt="logo" @* width="600" height="300" *@ border="3" />
+					</a>
+					<div class="container">
+						&copy; 2024 - AspNetCoreMvc_Jwt_Bearer - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+					</div>
+				</footer>
+				<script src="~/lib/jquery/dist/jquery.min.js"></script>
+				<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+				<script src="~/js/site.js" asp-append-version="true"></script>
+				<script src="~/js/main.js"></script>
+
+				@await RenderSectionAsync("Scripts", required: false)
+				@* @IgnoreSection ("EmployeeListMenu") *@
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+@* <!DOCTYPE html>
+<html lang="en">
+  <head> *@
+
+								 @*  BLOG projesi LAYOUTBLOG Giriş *@
+								 @*  BLOG projesi LAYOUTBLOG Giriş *@
+								@*  BLOG projesi LAYOUTBLOG Giriş *@
+								@*  BLOG projesi LAYOUTBLOG Giriş *@
+								@*  BLOG projesi LAYOUTBLOG Giriş *@
+	@* <title>Bright 17 Blog Project</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
+	<meta name="keywords" content="C#.Net Core, Asp.Net Core Mvc, Entity Framework Core, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template" />
+
+	<script>
+		addEventListener("load", function () {
+			setTimeout(hideURLbar, 0);
+		}, false);
+
+		function hideURLbar() {
+			window.scrollTo(0, 1);
+		}
+	</script>
+	<link href="~/themes/css/bootstrap.css" rel='stylesheet' type='text/css' />
+	<link rel="stylesheet" href="~/themes/css/jquery.desoslide.css">
+	<link href="~/themes/css/style.css" rel='stylesheet' type='text/css' />
+	<link href="~/themes/css/fontawesome-all.css" rel="stylesheet">
+	<link href="//fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800"
+		  rel="stylesheet">
+</head>
+
+<body>
+	<!--Header-->
+
+	<header>
+		<div class="top-bar_sub_w3layouts container-fluid">
+			<div class="row">
+				<div class="col-md-4 logo text-left">
+					<a class="navbar-brand" href="~/Home/Index">
+						<i class="fab fa-linode"></i> BRIGHT BLOG
+					</a>
+				</div>
+	 *@			
+	 
+	 
+	 @* <div class="col-md-4 top-forms text-center mt-lg-3 mt-md-1 mt-0">
+					@if (User.Identity.IsAuthenticated)
+					{
+						<span>Hoşgeldin @User.Identity.Name</span>
+						<span class="mx-lg-4 mx-md-2  mx-1">
+							<a asp-action="Logout" asp-controller="Account">
+								<i class="fas fa-lock"></i> Çıkış Yap
+							</a>
+						</span>
+					}
+					else
+					{
+						<span class="mx-lg-4 mx-md-2  mx-1">
+							<a asp-action="Login" asp-controller="Account">
+								<i class="fas fa-lock"></i> Üye Giriş
+							</a>
+						</span>
+						<span>
+							<a asp-action="Register" asp-controller="Account">
+								<i class="far fa-user"></i> Üye Kayıt
+							</a>
+						</span>
+					}
+				</div> *@
+				
+				
+				
+@* 				<div class="col-md-4 log-icons text-right">
+
+					<ul class="social_list1 mt-3">
+
+						<li>
+							<a href="#" class="facebook1 mx-2">
+								<i class="fab fa-facebook-f"></i>
+
+							</a>
+						</li>
+						<li>
+							<a href="#" class="twitter2">
+								<i class="fab fa-twitter"></i>
+
+							</a>
+						</li>
+						<li>
+							<a href="#" class="dribble3 mx-2">
+								<i class="fab fa-dribbble"></i>
+							</a>
+						</li>
+						<li>
+							<a href="#" class="pin">
+								<i class="fab fa-pinterest-p"></i>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="header_top" id="home">
+			<nav class="navbar navbar-expand-lg navbar-light bg-light">
+				<button class="navbar-toggler navbar-toggler-right mx-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+						aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+ *@
+
+
+
+				@* <div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="navbar-nav mr-auto"> *@
+
+
+
+				@* <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between has-yellow-background-color">
+					<ul class="navbar-nav flex-grow-1">
+						<li class="nav-item">
+							<button type="button" class="btn btn-outline-primary" onclick="location.href='@Url.Action("Create", "HomeList")'">Home</button>
+						</li>
+						<li class="nav-item active">
+							<a class="nav-link" href="~/Home/Index">
+								Home
+								<span class="sr-only">(current)</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="~/themes/about.html">About</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="~/themes/contact.html">Contact</a>
+						</li>
+
+						<li class="nav-item dropdown active">
+							<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+							   aria-expanded="false">
+								Kategoriler
+							</a>
+							@await Component.InvokeAsync("Category")
+						</li>
+					</ul>
+					<form asp-action="Index" asp-controller="HomeList" method="post" class="form-inline my-2 my-lg-0 header-search">
+						<input class="form-control mr-sm-2" type="search" placeholder="Search here..." name="search" required="">
+						<button class="btn btn1 my-2 my-sm-0" type="submit"><i class="fas fa-search"></i></button>
+					</form>
+				</div>
+			</nav>	
+
+		</div>
+	</header>
+	<!--//header-->
+	<!--/banner-->
+	<div class="banner-inner">
+	</div>
+	<ol class="breadcrumb">
+		<li class="breadcrumb-item">
+			<a href="index.html">Home</a>
+		</li>
+		<li class="breadcrumb-item active">Blog</li>
+	</ol>
+	<!--//banner-->
+
+	<div class="container-fluid">
+		<main role="main" class="pb-3">
+							
+            
+
+			@RenderBody()
+
+		</main>
+	</div>
+
+	<!--footer-->
+	<footer>
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 footer-grid-agileits-w3ls text-left">
+					<h3>About US</h3>
+					<p>Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. lacinia eget consectetur sed, convallis at tellus..</p>
+					<div class="read">
+						<a href="~/themes/single.html" class="btn btn-primary read-m">Read More</a>
+					</div>
+				</div>
+				<div class="col-lg-4 footer-grid-agileits-w3ls text-left">
+
+					<div class="tech-btm">
+						<h3>Latest Posts</h3>
+						<div class="blog-grids row mb-3">
+							<div class="col-md-5 blog-grid-left">
+								<a href="~/themes/single.html">
+									<img src="~/themes/images/4.jpg" class="img-fluid" alt="">
+								</a>
+							</div>
+							<div class="col-md-7 blog-grid-right">
+
+								<h5>
+									<a href="~/themes/single.html">Pellentesque dui, non felis. Maecenas male non felis </a>
+								</h5>
+								<div class="sub-meta">
+									<span>
+										<i class="far fa-clock"></i> 20 Jan, 2018
+									</span>
+								</div>
+							</div>
+
+						</div>
+						<div class="blog-grids row mb-3">
+							<div class="col-md-5 blog-grid-left">
+								<a href="~/themes/single.html">
+									<img src="~/themes/images/5.jpg" class="img-fluid" alt="">
+								</a>
+							</div>
+							<div class="col-md-7 blog-grid-right">
+
+								<h5>
+									<a href="~/themes/single.html">Pellentesque dui, non felis. Maecenas male non felis </a>
+								</h5>
+								<div class="sub-meta">
+									<span>
+										<i class="far fa-clock"></i> 20 Jan, 2018
+									</span>
+								</div>
+							</div>
+
+						</div>
+						<div class="blog-grids row mb-3">
+							<div class="col-md-5 blog-grid-left">
+								<a href="~/themes/single.html">
+									<img src="~/themes/images/6.jpg" class="img-fluid" alt="">
+								</a>
+							</div>
+							<div class="col-md-7 blog-grid-right">
+
+								<h5>
+									<a href="~/themes/single.html">Pellentesque dui, non felis. Maecenas male non felis </a>
+								</h5>
+								<div class="sub-meta">
+									<span>
+										<i class="far fa-clock"></i> 20 Jan, 2018
+									</span>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+				<!-- subscribe -->
+				<div class="col-lg-4 subscribe-main footer-grid-agileits-w3ls text-left">
+					<h2>Signup to our newsletter</h2>
+					<div class="subscribe-main text-left">
+						<div class="subscribe-form">
+							 <form action="#" method="post" class="subscribe_form">
+								<input class="form-control" type="email" placeholder="Enter your email..." required="">
+								<button type="submit" class="btn btn-primary submit">Submit</button>
+							</form> 
+							<div class="clearfix"> </div>
+						</div>
+						<p>We respect your privacy.No spam ever!</p>
+					</div>
+					<!-- //subscribe -->
+				</div>
+			</div>
+			<!-- footer -->
+			<div class="footer-cpy text-center">
+				<div class="footer-social">
+					<div class="copyrighttop">
+						<ul>
+							<li class="mx-3">
+								<a class="facebook" href="#">
+									<i class="fab fa-facebook-f"></i>
+									<span>Facebook</span>
+								</a>
+							</li>
+							<li>
+								<a class="facebook" href="#">
+									<i class="fab fa-twitter"></i>
+									<span>Twitter</span>
+								</a>
+							</li>
+							<li class="mx-3">
+								<a class="facebook" href="#">
+									<i class="fab fa-google-plus-g"></i>
+									<span>Google+</span>
+								</a>
+							</li>
+							<li>
+								<a class="facebook" href="#">
+									<i class="fab fa-pinterest-p"></i>
+									<span>Pinterest</span>
+								</a>
+							</li>
+						</ul>
+
+					</div>
+				</div>
+				<div class="w3layouts-agile-copyrightbottom">
+					<p>©Copyright Bright 17 - 2024	</p>
+
+				</div>
+			</div> *@
+
+
+
+
+
+			<!-- //footer -->
+		@* </div>
+	</footer>
+	<!---->
+	<!-- js -->
+	<script src="~/themes/js/jquery-2.2.3.min.js"></script>
+	<!-- //js -->
+	<!-- desoslide-JavaScript -->
+	<script src="~/themes/js/jquery.desoslide.js"></script>
+	
+	
+	
+	
+	<script>
+		$('#demo1_thumbs').desoSlide({
+			main: {
+				container: '#demo1_main_image',
+				cssClass: 'img-responsive'
+			},
+			effect: 'sideFade',
+			caption: true
+		});
+	</script> 
+
+	<!-- requried-jsfiles-for owl -->
+	 <script>
+		$(window).load(function () {
+			$("#flexiselDemo1").flexisel({
+				visibleItems: 3,
+				animationSpeed: 1000,
+				autoPlay: true,
+				autoPlaySpeed: 3000,
+				pauseOnHover: true,
+				enableResponsiveBreakpoints: true,
+				responsiveBreakpoints: {
+					portrait: {
+						changePoint: 480,
+						visibleItems: 1
+					},
+					landscape: {
+						changePoint: 640,
+						visibleItems: 2
+					},
+					tablet: {
+						changePoint: 768,
+						visibleItems: 3
+					}
+				}
+			});
+
+		});
+	</script>
+	<script>
+		$(window).load(function () {
+			$("#flexiselDemo2").flexisel({
+				visibleItems: 3,
+				animationSpeed: 1000,
+				autoPlay: true,
+				autoPlaySpeed: 3000,
+				pauseOnHover: true,
+				enableResponsiveBreakpoints: true,
+				responsiveBreakpoints: {
+					portrait: {
+						changePoint: 480,
+						visibleItems: 1
+					},
+					landscape: {
+						changePoint: 640,
+						visibleItems: 2
+					},
+					tablet: {
+						changePoint: 768,
+						visibleItems: 3
+					}
+				}
+			});
+
+		});
+	</script> 
+
+
+
+
+	<script src="~/themes/js/jquery.flexisel.js"></script>
+	<!-- //password-script -->
+	<!--/ start-smoth-scrolling -->
+	<script src="~/themes/js/move-top.js"></script>
+	<script src="~/themes/js/easing.js"></script>
+
+
+
+
+	 <script>
+		jQuery(document).ready(function ($) {
+			$(".scroll").click(function (event) {
+				event.preventDefault();
+				$('html,body').animate({
+					scrollTop: $(this.hash).offset().top
+				}, 900);
+			});
+		});
+	</script>
+ 
+	
+	
+	<!--// end-smoth-scrolling -->
+
+	<script>
+		$(document).ready(function () {
+
+			var defaults = {
+				containerID: 'toTop', // fading element id
+				containerHoverID: 'toTopHover', // fading element hover id
+				scrollSpeed: 1200,
+				easingType: 'linear'
+			};
+
+
+			$().UItoTop({
+				easingType: 'easeOutQuart'
+			});
+
+		});
+	</script>
+	<a href="#home" class="scroll" id="toTop" style="display: block;">
+		<span id="toTopHover" style="opacity: 1;"> </span>
+	</a>
+
+	<!-- //Custom-JavaScript-File-Links -->
+	<script src="~/themes/js/bootstrap.js"></script>
+	@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html> *@
+
+		
+			@*  BLOG projesi LAYOUTBLOG Son *@
+			@*  BLOG projesi LAYOUTBLOG Son *@
+			@*  BLOG projesi LAYOUTBLOG Son *@
+			@*  BLOG projesi LAYOUTBLOG Son *@
+
+
+			@* Default Layout Giriş *@
+			@* Default Layout Giriş *@
+			@* Default Layout Giriş *@
+			@* Default Layout Giriş *@
+			@* Default Layout Giriş *@
+
+
+@*<head>
+     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Evim_4_MVC_WebApp</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Evim_4_MVC_WebApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Evim_4_MVC_WebApp</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3"> 
+
+
+		@RenderBody()
+
+	 	</main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - Evim_4_MVC_WebApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body> *@
+

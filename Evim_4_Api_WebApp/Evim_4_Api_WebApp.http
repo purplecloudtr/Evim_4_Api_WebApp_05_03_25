@@ -1,0 +1,6 @@
+@Evim_4_Api_WebApp_HostAddress = http://localhost:5028
+
+GET {{Evim_4_Api_WebApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

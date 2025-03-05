@@ -1,0 +1,48 @@
+﻿using Evim_4_Api_WebApp.Data;
+using Evim_4_Api_WebApp.Entities;
+using Evim_4_Api_WebApp.IRepositories;
+using Microsoft.EntityFrameworkCore;
+
+namespace Evim_4_Api_WebApp.Repositories
+{
+    public class CustomerRepository : ICustomerRepository
+    {
+        private readonly Evim4DbContext _context;
+
+        public CustomerRepository(Evim4DbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<Customer> CreateAsync(Customer customer)
+        {
+            await _context.Customers.AddAsync(customer);       //Customers'İn geldiği yer DbContextteki "Buildings(get set)" metodu
+            await _context.SaveChangesAsync();
+            return customer;
+        }
+
+        public async Task DeleteAsync(Customer customer)
+        {
+            _context.Customers.Remove(customer);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<List<Customer>> GetAllAsync()
+        {
+            return await _context.Customers.ToListAsync();
+        }
+
+        public async Task<Customer> GetByIdAsync(int id)
+        {
+            var customer = await _context.Customers.FindAsync(id);
+            return customer;
+        }
+
+        public async Task UpdateAsync(Customer customer)
+        {
+            var orjCustomer = await _context.Customers.FirstOrDefaultAsync(b => b.CustomerId == customer.CustomerId);
+            _context.Entry(orjCustomer).CurrentValues.SetValues(customer);
+            await _context.SaveChangesAsync();
+        }
+    }
+}
