@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Evim_4_Api_WebApp.ViewModels.HomeListViewModel>
+﻿@model IEnumerable<Evim_4_MVC_WebApp.Models.HomeListViewModel>
 
 @{
     ViewData["Title"] = "Index";
@@ -52,7 +52,7 @@
                 @Html.DisplayNameFor(model => model.IsDiscount)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.NHoodId)
+                @Html.DisplayNameFor(model => model.NHoodName)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.BuildingId)
@@ -64,7 +64,7 @@
                 @Html.DisplayNameFor(model => model.Updated)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CityId)
+                @Html.DisplayNameFor(model => model.CityName)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.SituationId)
@@ -117,7 +117,7 @@
                 @Html.DisplayFor(modelItem => item.IsDiscount)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.NHoodId)
+                @Html.DisplayFor(modelItem => item.NHoodName)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.BuildingId)
@@ -129,7 +129,7 @@
                 @Html.DisplayFor(modelItem => item.Updated)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.CityId)
+                @Html.DisplayFor(modelItem => item.CityName)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.SituationId)

@@ -66,6 +66,6 @@ namespace Evim_4_Api_WebApp.DTOs
 
       
 
-        public virtual Country Country { get; set; }  //Bir evin bir ülkesi olabilir.
+        public virtual Country? Country { get; set; }  //Bir evin bir ülkesi olabilir.
     }
 }

@@ -44,7 +44,7 @@ namespace Evim_4_MVC_WebApp.Controllers
             if (response.IsSuccessStatusCode)
             {
                 var jsonData = await response.Content.ReadAsStringAsync();
-                var data = JsonConvert.DeserializeObject<List<HomeListViewModel>>(jsonData);
+                var data = JsonConvert.DeserializeObject<IEnumerable<HomeListViewModel>>(jsonData);
                 return View(data);
             }
             return View();
@@ -105,7 +105,7 @@ namespace Evim_4_MVC_WebApp.Controllers
             //http.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(JwtBearerDefaults.AuthenticationScheme, token);
             var jsonData = JsonConvert.SerializeObject(model);
             var content = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var result = await http.PostAsync("https://localhost:7105/api/HomeLists", content);
+            var result = await http.PostAsync("https://localhost:7105/api/HomeLists/create", content);
             if (result.IsSuccessStatusCode)
             {
                 return RedirectToAction("Index");
