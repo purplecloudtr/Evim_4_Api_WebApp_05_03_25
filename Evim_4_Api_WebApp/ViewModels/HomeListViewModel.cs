@@ -48,12 +48,20 @@ namespace Evim_4_Api_WebApp.ViewModels
         public bool IsDiscount { get; set; }      // foreign key
 
 
+       // Tarihler sistem tarafından atansın
+        public DateTime Created { get; set; }   // foreign key 
 
-        public DateTime Created { get; set; } = DateTime.Now;   // foreign key 
+        public DateTime Updated { get; set; }  // foreign key
 
-        public DateTime Updated { get; set; } = DateTime.Now;   // foreign key
+        public string? CityName { get; set; }
+
+        public string? CountryName { get; set; }
+        public string? NHoodName { get; set; } // Ensure this property matches the API's expected JSON key
+
+        public string? BuildingName { get; set; } // This can remain unchanged if not conflicting
 
 
+        //İLİŞKİLER
         public virtual List<HomeSaleDetail> HomeSaleDetails { get; set; }     // foreign key
         public virtual List<ImageUrl> ImageUrls { get; set; }   // foreign key
 

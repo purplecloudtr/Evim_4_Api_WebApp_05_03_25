@@ -15,6 +15,7 @@ namespace Evim_4_Api_WebApp.Mapping
             CreateMap<AppRole, RoleViewModel>().ReverseMap();
             CreateMap<HomeList, HomeListViewModel>().ReverseMap();
             CreateMap<HomeListViewModel, HomeListDto>().ReverseMap();
+            CreateMap<SituationViewModel, SituationDto>().ReverseMap();
             CreateMap<LoginViewModel, AppUser>().ReverseMap();
             CreateMap<RegisterViewModel, AppUser>().ReverseMap();
             CreateMap<RegisterViewModel, AppRole>().ReverseMap();
@@ -31,7 +32,7 @@ namespace Evim_4_Api_WebApp.Mapping
             CreateMap<HomeList, HomeListDto>().ReverseMap();
 
             CreateMap<HomeSale, HomeSaleDto>().ReverseMap();
-                        
+
             CreateMap<HomeSaleDetail, HomeSaleDetailDto>().ReverseMap();
 
             CreateMap<NHood, NHoodDto>().ReverseMap();

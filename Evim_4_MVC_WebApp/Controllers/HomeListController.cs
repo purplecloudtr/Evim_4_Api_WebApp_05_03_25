@@ -11,6 +11,7 @@ using Evim_4_Api_WebApp.Entities;
 using Microsoft.EntityFrameworkCore;
 using Evim_4_Api_WebApp.Data;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Security.Claims;
 
 namespace Evim_4_MVC_WebApp.Controllers
 {
@@ -33,18 +34,14 @@ namespace Evim_4_MVC_WebApp.Controllers
 
         public async Task<IActionResult> Index()
         {
-            
-
 
             var http = _httpClientFactory.CreateClient();
-
-           
 
             var response = await http.GetAsync("https://localhost:7105/api/HomeLists");
             if (response.IsSuccessStatusCode)
             {
                 var jsonData = await response.Content.ReadAsStringAsync();
-                var data = JsonConvert.DeserializeObject<List<HomeListViewModel>>(jsonData);
+                var data = JsonConvert.DeserializeObject<IEnumerable<HomeListViewModel>>(jsonData);
                 return View(data);
             }
             return View();
@@ -99,13 +96,25 @@ namespace Evim_4_MVC_WebApp.Controllers
                 return View(model);
             }
 
-            
-            //var token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsIm5iZiI6MTcyNDQ5MjExNiwiZXhwIjoxNzI0NDkyNzE2LCJpc3MiOiJodHRwczovL2xvY2FsaG9zdCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0In0.kIV_6FijOiQzxM5xPiN95RnBSz1dCEKmt8Ru61oBFM0";
+            // Token'dan UserId'yi çözümleme
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (int.TryParse(userId, out var parsedUserId))
+            {
+                model.UserId = parsedUserId;
+            }
+            else
+            {
+                throw new Exception("UserId çözümlemesi başarısız oldu.");
+            }
+
+
+
+            var token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsIm5iZiI6MTcyNDQ5MjExNiwiZXhwIjoxNzI0NDkyNzE2LCJpc3MiOiJodHRwczovL2xvY2FsaG9zdCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0In0.kIV_6FijOiQzxM5xPiN95RnBSz1dCEKmt8Ru61oBFM0";
             var http = _httpClientFactory.CreateClient();
-            //http.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(JwtBearerDefaults.AuthenticationScheme, token);
+            http.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(JwtBearerDefaults.AuthenticationScheme, token);
             var jsonData = JsonConvert.SerializeObject(model);
             var content = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var result = await http.PostAsync("https://localhost:7105/api/HomeLists", content);
+            var result = await http.PostAsync("https://localhost:7105/api/HomeLists/create", content);
             if (result.IsSuccessStatusCode)
             {
                 return RedirectToAction("Index");

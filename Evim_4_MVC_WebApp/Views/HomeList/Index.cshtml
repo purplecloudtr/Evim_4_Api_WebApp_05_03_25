@@ -1,148 +1,64 @@
-﻿@model IEnumerable<Evim_4_Api_WebApp.ViewModels.HomeListViewModel>
+﻿
+
+@model IEnumerable<Evim_4_MVC_WebApp.Models.HomeListViewModel>
+
 
 @{
     ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout_Homelists.cshtml";
 }
 
-<h1>Index</h1>
+<h1>Homelist / Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Index">Homelists</a>
 </p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.HomeId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.UserId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Room)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Bathroom)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Address)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.UserName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ImageUrl)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.UserPhone)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.UserEmail)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.IsLoan)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.IsDiscount)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NHoodId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.BuildingId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Created)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Updated)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CityId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SituationId)
-            </th>
-            @* <th>
-                @Html.DisplayNameFor(model => model.VarietyName)
-            </th> *@
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.HomeId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UserId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Room)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Bathroom)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Address)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UserName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ImageUrl)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UserPhone)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UserEmail)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IsLoan)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IsDiscount)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NHoodId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.BuildingId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Created)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Updated)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CityId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.SituationId)
-            </td>
-          @*  <td>
-                    @Html.DisplayFor(modelItem => item.VarietyName)
-           </td> *@
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {  id=item.HomeId }) |
-                    @Html.ActionLink("Details", "Details", new { id = item.HomeId }) |
-                    @Html.ActionLink("Delete", "Delete", new { id = item.HomeId })
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+
+
+
+<!--/main-->
+	<section class="main-content-w3layouts-agileits">
+		<div class="container">
+			<h3 class="tittle"> Home Ads</h3>
+			<div class="inner-sec">
+				<!--left-->
+				<div class="left-blog-info-w3layouts-agileits text-left">
+					<div class="row" >
+
+                         @foreach (var home in Model)   @* burada "home"" yerine "item" veya istediğimiz herhangi bir ifade kullanabilirdik . *@
+					{ 
+                        <div class="col-lg-4 card">
+						<a asp-action="Details" asp-controller="Homelist" asp-route-id="@home.HomeId">  @* burada homelist controllera ait details sayfasına gidiyor, giderken ilgli ilanın detayların ıgöstermek için ilanın idsini route alıyor *@
+                            <img src="@home.ImageUrl" class="card-img-top img-fluid" alt="@home.Description" title="@home.CityName">
+						</a> 
+                        <div class="card-body">
+							<ul class="blog-icons my-4">
+								<li>
+									<a href="#">
+										<i class="far fa-calendar-alt"></i>@home.Created.ToString("dd-MMMM-yyyy")
+									</a>
+								</li>
+								<li class="mx-2">
+									<a href="#">
+										<i class="far fa-comment"></i> 21
+									</a>
+								</li>
+								<li>
+									<a href="#">
+										<i class="fas fa-eye"></i> 200
+									</a>
+								</li>
+
+							</ul>
+							<h5 class="card-title">
+								<a asp-action="Details" asp-controller="HomeList" asp-route-id="@home.HomeId">@home.CityName</a>  
+                                @* üst satırda card-title'a tıklayınca, homelist controllera ait details sayfasındaki ilan id'sini alıyor, 
+                                   o id'ye ait şehir ismini seçiyor ve card-title olarak basıyor. Orjinal template'de burada href vardı, onu tamamen silip
+                                   buradaki action-controller-route üçlüsünü yazdık ki tıklayınca bu route'a gitsin *@
+							</h5>
+							<p class="card-text mb-3">@home.Description </p>
+								<a asp-action="Details" asp-controller="HomeList" asp-route-id="@home.HomeId" class="btn btn-primary read-m">Devamı...</a>
+						</div>
+					</div>
+					}
+

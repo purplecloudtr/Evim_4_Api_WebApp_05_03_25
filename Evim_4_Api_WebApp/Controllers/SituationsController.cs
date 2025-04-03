@@ -1,6 +1,5 @@
 ﻿using Evim_4_Api_WebApp.DTOs;
 using Evim_4_Api_WebApp.IServices;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Evim_4_Api_WebApp.Controllers
@@ -21,6 +20,7 @@ namespace Evim_4_Api_WebApp.Controllers
         {
             return Ok(await _situationService.GetAll());
         }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<SituationDto>> Get(int id)
         {
@@ -35,7 +35,10 @@ namespace Evim_4_Api_WebApp.Controllers
         public async Task<ActionResult<SituationDto>> Create([FromBody] SituationDto situation)
         {
             var createdSituation = await _situationService.CreateAsync(situation);
-            return CreatedAtAction(nameof(Get), new { id = createdSituation.SituationId }, createdSituation);
+            return CreatedAtAction(nameof(Get), new
+            {
+                id = createdSituation.SituationId
+            }, createdSituation);
         }
         [HttpPut("{id}")]
         public async Task<ActionResult> Update(int id, [FromBody] SituationDto situation)

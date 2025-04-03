@@ -1,11 +1,7 @@
 ﻿using Evim_4_Api_WebApp.DTOs;
-using Evim_4_Api_WebApp.Entities;
 using Evim_4_Api_WebApp.IServices;
-using Evim_4_Api_WebApp.ViewModels;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Evim_4_Api_WebApp.Controllers
 {
@@ -21,6 +17,28 @@ namespace Evim_4_Api_WebApp.Controllers
 
         }
 
+
+        [HttpGet("PublicInfo")]
+        public IActionResult PublicInfo()
+        {
+            return Ok("Bu herkese açık bir bilgidir.");
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("AdminInfo")]
+        public IActionResult AdminInfo()
+        {
+            return Ok("Bu sadece Admin rolüne sahip kullanıcılar içindir.");
+        }
+
+        [Authorize(Roles = "Manager")]
+        [HttpGet("ManagerInfo")]
+        public IActionResult ManagerInfo()
+        {
+            return Ok("Bu sadece Manager rolüne sahip kullanıcılar içindir.");
+        }
+
+
         [HttpGet]
         //[Authorize(Roles = "Admin")]
         public async Task<ActionResult> Get()
@@ -28,6 +46,7 @@ namespace Evim_4_Api_WebApp.Controllers
             var list = await _homeListService.GetAllAsync();
             return Ok(list);
         }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<HomeListDto>> GetById(int id)
         {
@@ -43,56 +62,63 @@ namespace Evim_4_Api_WebApp.Controllers
         }
 
 
+
+
         [HttpPost("create")]
 
         [AllowAnonymous]
         public async Task<ActionResult> Create([FromBody] HomeListDto homeList)
         {
             var createdHomeList = await _homeListService.CreateAsync(homeList);
-            return CreatedAtAction(nameof(Get), new { id = createdHomeList.HomeId }, createdHomeList);
+            return CreatedAtAction(nameof(Get), new
+            {
+                id = createdHomeList.HomeId
+            }, createdHomeList);
         }
+
 
 
         [HttpPost("add")]
         [AllowAnonymous]
         public async Task<ActionResult> Add([FromBody] HomeListDto homeList)
-        
+
         {
             await _homeListService.Add(homeList);
-            return CreatedAtAction(nameof(Get), new { id = homeList.HomeId }, homeList);
+            return CreatedAtAction(nameof(Get), new
+            {
+                id = homeList.HomeId
+            }, homeList);
+        }
+
+
+
+        [HttpPut]
+        [AllowAnonymous]
+        public async Task<ActionResult> Update([FromBody] HomeListDto homeList)
+        {
+
+            await _homeListService.UpdateAsync(homeList);
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        [AllowAnonymous]
+        public async Task<ActionResult> Delete(int id)
+        {
+            var existingHomeList = await _homeListService.GetByIdAsync(id);
+            if (existingHomeList == null)
+            {
+                return NotFound(id);
+            }
+            await _homeListService.DeleteAsync(existingHomeList);
+            return NoContent();
         }
 
 
 
 
 
-        [HttpPut]
-        [AllowAnonymous]
-                public async Task<ActionResult> Update([FromBody] HomeListDto homeList)
-                {
-
-                    await _homeListService.UpdateAsync(homeList);
-
-                    return NoContent();
-                }
-
-         [HttpDelete("{id}")]
-         [AllowAnonymous]
-         public async Task<ActionResult> Delete(int id)
-         {
-                    var existingHomeList = await _homeListService.GetByIdAsync(id);
-                    if (existingHomeList == null)
-                    {
-                        return NotFound(id);
-                    }
-                    await _homeListService.DeleteAsync(existingHomeList);
-                    return NoContent();
-         }
-
-
-       
-
-
     }
 }
-    
+

@@ -11,6 +11,9 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
+
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -50,11 +53,14 @@ builder.Services.AddScoped<IBuildingRepository, BuildingRepository>();
 builder.Services.AddScoped<IBuildingService, BuildingService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped(typeof(IAccountService), typeof(AccountService));
+builder.Services.AddScoped<IAccountService, AccountService>();
+//builder.Services.AddHttpContextAccessor();
 
 
 
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 
+// JWT ayarlarýný uygulayýn
 builder.Services.AddJwtSettings(builder.Configuration);
 
 
@@ -74,8 +80,12 @@ if (app.Environment.IsDevelopment())
     /*app.UseDeveloperExceptionPage();*/ //Geliþtirme ortamýnda hata verirse detaylý hata sayfasýnýn açýlmasýný saðlar.
 }
 
+app.MapStaticAssets();
 app.UseCors();
 app.UseHttpsRedirection();
+app.UseRouting();
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

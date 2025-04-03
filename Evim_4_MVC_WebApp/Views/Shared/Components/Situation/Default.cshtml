@@ -1,0 +1,18 @@
+﻿
+
+ @model List<SituationViewModel>
+
+
+    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+	<a class="dropdown-item" href="~/HomeList/Index">Tüm İlanlar</a>
+	<div class="dropdown-divider"></div>
+
+    @foreach (var homes in Model)
+
+{
+    <a class="dropdown-item" asp-action="Index" asp-controller="HomeList" asp-route-id="@homes.SituationId">@homes.SitName</a>
+		<div class="dropdown-divider"></div>
+}
+
+</div>    

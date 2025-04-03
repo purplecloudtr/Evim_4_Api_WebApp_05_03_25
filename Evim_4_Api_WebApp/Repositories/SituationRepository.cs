@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Evim_4_Api_WebApp.Repositories
 {
-    public class SituationRepository   : ISituationRepository
+    public class SituationRepository : ISituationRepository
     {
 
         private readonly Evim4DbContext _context;
@@ -32,6 +32,8 @@ namespace Evim_4_Api_WebApp.Repositories
             return await _context.Situations.ToListAsync();
         }
 
+
+
         public async Task<Situation> GetByIdAsync(int id)
         {
             var situation = await _context.Situations.FindAsync(id);
@@ -42,7 +44,7 @@ namespace Evim_4_Api_WebApp.Repositories
         {
             var orjSituation = await _context.Situations.FirstOrDefaultAsync(s => s.SituationId == situation.SituationId);
             _context.Entry(orjSituation).CurrentValues.SetValues(situation);
-            await _context.SaveChangesAsync();                              
+            await _context.SaveChangesAsync();
 
         }
     }

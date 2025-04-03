@@ -4,6 +4,10 @@ using Evim_4_Api_WebApp.Entities;
 using Evim_4_Api_WebApp.IRepositories;
 using Evim_4_Api_WebApp.IServices;
 using Evim_4_Api_WebApp.ViewModels;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;   //USERID İÇİN
+
 
 namespace Evim_4_Api_WebApp.Services
 {
@@ -11,19 +15,42 @@ namespace Evim_4_Api_WebApp.Services
     {
         private readonly IHomeListRepository _homeRepository;
         private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor; // USERID İÇİN Yeni bağımlılık
 
-    
 
-    public HomeListService(IHomeListRepository homeRepository, IMapper mapper)
+
+        public HomeListService(IHomeListRepository homeRepository, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _homeRepository = homeRepository;
             _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor; // USERID İÇİN Yeni bağımlılığı ekle
+
         }
 
         public async Task<HomeListDto> CreateAsync(HomeListDto home) // Kullanıcı, "Ev Ekle" butonuna basar.
         {
+
+            // USERID İÇİN: Kullanıcı ID'sini al
+            var userId = _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            //USERID İÇİN: UserId'yi ata
+            if (int.TryParse(userId, out var parsedUserId))
+            {
+                home.UserId = parsedUserId;
+            }
+            else
+            {
+                throw new Exception("UserId çözümlemesi başarısız oldu veya null.");
+            }
+
+            // Created ve Updated tarihlerini burada ata
+            home.Created = DateTime.Now;
+            home.Updated = DateTime.Now;
+
+
+
             var entity = _mapper.Map<HomeList>(home);
-            var addedHome = await _homeRepository.CreateAsync(_mapper.Map<HomeList>(home)); // homeRepository'nin CreateAsync metodu ile home nesnesi yani evin bilgileri eklenir.
+            var addedHome = await _homeRepository.CreateAsync(entity); // homeRepository'nin CreateAsync metodu ile home nesnesi yani evin bilgileri eklenir.
             return _mapper.Map<HomeListDto>(addedHome); // addedHome içinde saklanan dto nesnesinin yeniden entity'ye dönüştürülerek frontende gönderilmesi
 
 
@@ -58,6 +85,8 @@ namespace Evim_4_Api_WebApp.Services
 
         public async Task UpdateAsync(HomeListDto home)   // Kullanıcı, belirli bir evin ID'sine tıklayarak "Güncelle" butonuna basar.
         {
+            
+            home.Updated = DateTime.Now; // Updated tarihi güncellenir 
             await _homeRepository.UpdateAsync(_mapper.Map<HomeList>(home));
         } // homeRepository'nin UpdateAsync metodu ile home nesnesi yani evin bilgileri güncellenir.
             
@@ -74,6 +103,7 @@ namespace Evim_4_Api_WebApp.Services
         }
 
 
+        
 
 
 

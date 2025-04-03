@@ -15,6 +15,6 @@ namespace Evim_4_Api_WebApp.ViewModels
 
         public bool RememberMe { get; set; }
 
-        public string ReturnUrl { get; set; }
+        public string? ReturnUrl { get; set; }
     }
 }

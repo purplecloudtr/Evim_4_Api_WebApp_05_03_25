@@ -6,13 +6,13 @@ using Evim_4_Api_WebApp.IServices;
 
 namespace Evim_4_Api_WebApp.Services
 {
-    public class SituationService  : ISituationService
+    public class SituationService : ISituationService
     {
         private readonly ISituationRepository _situationRepository;
         private readonly IMapper _mapper;
-    
 
-    public SituationService(ISituationRepository situationRepository, IMapper mapper)
+
+        public SituationService(ISituationRepository situationRepository, IMapper mapper)
         {
             _situationRepository = situationRepository;
             _mapper = mapper;
@@ -31,6 +31,13 @@ namespace Evim_4_Api_WebApp.Services
             return _mapper.Map<List<SituationDto>>(situations);
         }
 
+        //public async Task<IEnumerable<SituationViewModel>> GetAll()
+        //{
+        //    var list = await _situationRepository.GetAllAsync();
+        //    return _mapper.Map<IEnumerable<SituationViewModel>>(list);
+
+        //}
+
         public async Task<SituationDto> Get(int id)
         {
             var situation = await _situationRepository.GetByIdAsync(id);
@@ -48,6 +55,7 @@ namespace Evim_4_Api_WebApp.Services
             var situation = await _situationRepository.GetByIdAsync(id);
             await _situationRepository.DeleteAsync(situation);
         }
+
 
     }
 

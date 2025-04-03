@@ -1,5 +1,6 @@
 ﻿using Evim_4_Api_WebApp.IServices;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Exchange.WebServices.Data;
 
 namespace Evim_4_Api_WebApp.Controllers
 {
@@ -15,10 +16,11 @@ namespace Evim_4_Api_WebApp.Controllers
         }
 
         [HttpGet]
-        public IActionResult Login() 
+        public IActionResult Login()
         {
+            return Ok("Login");
+
             
-            return Created("", _authService.GenerateToken());
         }
     }
 }

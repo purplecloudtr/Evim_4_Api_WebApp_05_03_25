@@ -66,13 +66,22 @@ namespace Evim_4_Api_WebApp.Data
             .HasMany(h => h.HomeSaleDetails)
             .WithOne()
             .HasForeignKey(h => h.HomeId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.NoAction);
 
             modelBuilder.Entity<HomeList>()
             .HasMany(h => h.ImageUrls)
             .WithOne()
             .HasForeignKey(h => h.HomeId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<HomeList>()
+            .Property(h => h.Created)
+            .HasDefaultValueSql("GETDATE()"); // Created alanı otomatik olarak ekleme sırasında atanır.
+
+            modelBuilder.Entity<HomeList>()
+                .Property(h => h.Updated)
+                .HasDefaultValueSql("GETDATE()") // İlk ekleme sırasında atanır.
+                .ValueGeneratedOnAddOrUpdate();  // Update işlemlerinde otomatik güncellenir.   
 
 
 

@@ -1,4 +1,5 @@
-﻿using Evim_4_Api_WebApp.ViewModels;
+﻿using Evim_4_Api_WebApp.Identity;
+using Evim_4_Api_WebApp.ViewModels;
 
 
 namespace Evim_4_Api_WebApp.IServices
@@ -20,6 +21,26 @@ namespace Evim_4_Api_WebApp.IServices
         Task<string> EditRoleListAsync(EditRoleViewModel model);
         Task DeleteRoleAsync(string id);
 
+
+        Task<AppUser?> FindUserAsync(string username, string password);
+
+        Task<List<string>> GetUserRolesAsync(AppUser user); // Roller
+        string GenerateToken(AppUser user, List<string> roles); // Token oluşturma
         Task SignOutAsync();
+
+        //AŞAĞIDAKİLERİ INTELISENSE ÖNERDİ
+        Task<string> SignInAsync(LoginViewModel model);
+        Task<string> SignOutAsync(LoginViewModel model);
+        //Task<string> DeleteRoleAsync(string id);
+        Task<string> DeleteUserAsync(string id);
+        Task<string> EditUserAsync(UserViewModel model);
+        Task<string> EditRoleAsync(RoleViewModel model);
+        //Task<string> EditUserListAsync(EditUserViewModel model);
+        //Task<string> EditRoleListAsync(EditRoleViewModel model);
+        Task<string> AddUserToRoleAsync(string userId, string roleId);
+        Task<string> RemoveUserFromRoleAsync(string userId, string roleId);
+        //Task<string> DeleteUserAsync(string id);
+        //Task<string> EditUserAsync(UserViewModel model);
+  
     }
 }

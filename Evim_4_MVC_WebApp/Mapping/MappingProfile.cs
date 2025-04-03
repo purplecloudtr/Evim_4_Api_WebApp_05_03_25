@@ -5,7 +5,7 @@ using Evim_4_MVC_WebApp.Models;
 
 namespace Evim_4_MVC_WebApp.Mapping
 {
-    public class MappingProfile     : Profile
+    public class MappingProfile : Profile
     {
         public MappingProfile()
         {
@@ -22,6 +22,7 @@ namespace Evim_4_MVC_WebApp.Mapping
             CreateMap<Customer, CustomerViewModel>().ReverseMap();
 
             CreateMap<HomeListViewModel, HomeListDto>().ReverseMap();
+            CreateMap<SituationViewModel, SituationDto>().ReverseMap();
             CreateMap<HomeListDto, HomeList>().ReverseMap();
 
 

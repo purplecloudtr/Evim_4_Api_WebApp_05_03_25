@@ -34,9 +34,10 @@ namespace Evim_4_Api_WebApp.DTOs
         public string? NHoodName { get; set; }
         public string? BuildingName { get; set; }
 
-        public DateTime Created { get; set; } = DateTime.Now;
-
-        public DateTime Updated { get; set; } = DateTime.Now;
+   
+        // Kullanıcıya gösterilmek için sadece get-only yapılabilir
+        public DateTime Created { get; set; }
+        public DateTime Updated { get; set; }
 
         public string? CityName { get; set; }
         public string? SituationName { get; set; }
@@ -66,6 +67,6 @@ namespace Evim_4_Api_WebApp.DTOs
 
       
 
-        public virtual Country Country { get; set; }  //Bir evin bir ülkesi olabilir.
+        public virtual Country? Country { get; set; }  //Bir evin bir ülkesi olabilir.
     }
 }

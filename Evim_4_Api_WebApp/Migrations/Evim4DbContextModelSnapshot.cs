@@ -200,6 +200,7 @@ namespace Evim_4_Api_WebApp.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("HomeId"));
 
                     b.Property<string>("Address")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -225,12 +226,16 @@ namespace Evim_4_Api_WebApp.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Created")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
+                        .IsRequired()
                         .ValueGeneratedOnAdd()
                         .HasColumnType("nvarchar(max)")
                         .HasDefaultValue("default.jpg");
@@ -264,7 +269,9 @@ namespace Evim_4_Api_WebApp.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Updated")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("UserEmail")
                         .HasColumnType("nvarchar(max)");
@@ -306,7 +313,7 @@ namespace Evim_4_Api_WebApp.Migrations
                             BuildingId = 2,
                             BuildingName = "Building",
                             CityName = "İstanbul",
-                            Created = new DateTime(2025, 2, 1, 13, 31, 33, 330, DateTimeKind.Local).AddTicks(7681),
+                            Created = new DateTime(2025, 3, 6, 21, 22, 51, 268, DateTimeKind.Local).AddTicks(7868),
                             Description = "Galata Apartments",
                             IsDiscount = true,
                             IsLoan = true,
@@ -315,7 +322,7 @@ namespace Evim_4_Api_WebApp.Migrations
                             Room = 5,
                             SituationId = 2,
                             SituationName = "For Sale",
-                            Updated = new DateTime(2025, 2, 1, 13, 31, 33, 333, DateTimeKind.Local).AddTicks(9503),
+                            Updated = new DateTime(2025, 3, 6, 21, 22, 51, 270, DateTimeKind.Local).AddTicks(2662),
                             UserEmail = "johndoe@gmail.com",
                             UserName = "John Doe",
                             UserPhone = "+905555554444",
@@ -330,7 +337,7 @@ namespace Evim_4_Api_WebApp.Migrations
                             BuildingId = 3,
                             BuildingName = "Canada Tower",
                             CityName = "Montreal",
-                            Created = new DateTime(2025, 2, 1, 13, 31, 33, 334, DateTimeKind.Local).AddTicks(2369),
+                            Created = new DateTime(2025, 3, 6, 21, 22, 51, 270, DateTimeKind.Local).AddTicks(5547),
                             Description = "Canada Buildings",
                             IsDiscount = false,
                             IsLoan = true,
@@ -339,7 +346,7 @@ namespace Evim_4_Api_WebApp.Migrations
                             Room = 4,
                             SituationId = 2,
                             SituationName = "For Rent",
-                            Updated = new DateTime(2025, 2, 1, 13, 31, 33, 334, DateTimeKind.Local).AddTicks(2371),
+                            Updated = new DateTime(2025, 3, 6, 21, 22, 51, 270, DateTimeKind.Local).AddTicks(5549),
                             UserEmail = "susan@gmail.com",
                             UserName = "Susan Monroe",
                             UserPhone = "+1101200920020",
@@ -386,6 +393,9 @@ namespace Evim_4_Api_WebApp.Migrations
                     b.Property<int>("HomeId")
                         .HasColumnType("int");
 
+                    b.Property<int>("HomeId1")
+                        .HasColumnType("int");
+
                     b.Property<int>("HomeSaleId")
                         .HasColumnType("int");
 
@@ -398,6 +408,8 @@ namespace Evim_4_Api_WebApp.Migrations
                     b.HasKey("HomeSaleDetailId");
 
                     b.HasIndex("HomeId");
+
+                    b.HasIndex("HomeId1");
 
                     b.HasIndex("HomeSaleId");
 
@@ -415,12 +427,17 @@ namespace Evim_4_Api_WebApp.Migrations
                     b.Property<int>("HomeId")
                         .HasColumnType("int");
 
+                    b.Property<int>("HomeId1")
+                        .HasColumnType("int");
+
                     b.Property<string>("Url")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ImageId");
 
                     b.HasIndex("HomeId");
+
+                    b.HasIndex("HomeId1");
 
                     b.ToTable("Images");
                 });
@@ -812,9 +829,15 @@ namespace Evim_4_Api_WebApp.Migrations
 
             modelBuilder.Entity("Evim_4_Api_WebApp.Entities.HomeSaleDetail", b =>
                 {
-                    b.HasOne("Evim_4_Api_WebApp.Entities.HomeList", "Home")
+                    b.HasOne("Evim_4_Api_WebApp.Entities.HomeList", null)
                         .WithMany("HomeSaleDetails")
                         .HasForeignKey("HomeId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Evim_4_Api_WebApp.Entities.HomeList", "Home")
+                        .WithMany()
+                        .HasForeignKey("HomeId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -831,9 +854,15 @@ namespace Evim_4_Api_WebApp.Migrations
 
             modelBuilder.Entity("Evim_4_Api_WebApp.Entities.ImageUrl", b =>
                 {
-                    b.HasOne("Evim_4_Api_WebApp.Entities.HomeList", "Home")
+                    b.HasOne("Evim_4_Api_WebApp.Entities.HomeList", null)
                         .WithMany("ImageUrls")
                         .HasForeignKey("HomeId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Evim_4_Api_WebApp.Entities.HomeList", "Home")
+                        .WithMany()
+                        .HasForeignKey("HomeId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

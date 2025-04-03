@@ -32,12 +32,15 @@ builder.Services.AddAutoMapper(typeof(MappingProfile));
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IHomeListService, HomeListService>();
 builder.Services.AddScoped<IHomeListRepository, HomeListRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>(); // IAuthService'i ekle
+builder.Services.AddHttpContextAccessor();
+
 
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+if (!app.Environment.   IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -52,6 +55,8 @@ app.UseAuthorization();
 
 
 app.MapStaticAssets();
+
+app.UseStaticFiles();
 
 app.MapControllerRoute(
     name: "default",

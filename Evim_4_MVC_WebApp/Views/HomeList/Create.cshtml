@@ -2,23 +2,19 @@
 
 @{
     ViewData["Title"] = "Create";
-    Layout = "~/Views/Shared/_LayoutHomePage.cshtml";
+    Layout = "~/Views/Shared/_Layout_Create.cshtml";
 }
+
 
 <h1>Create</h1>
 
-<h4>HomeListViewModel</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create" method="post">
+<div  class="row" >
+    <div  class="col-md-8 ">
+        <!-- Genişliği artırdım, formun ortalanması ve daha geniş görünmesi için -->
+        <form id="createForm" asp-action="Create" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
-                <label asp-for="UserId" class="control-label"></label>
-                <input asp-for="UserId" class="form-control" />
-                <span asp-validation-for="UserId" class="text-danger"></span>
-            </div>
+
             <div class="form-group">
                 <label asp-for="Description" class="control-label"></label>
                 <input asp-for="Description" class="form-control" />
@@ -84,16 +80,6 @@
                 <label asp-for="BuildingName" class="control-label"></label>
                 <input asp-for="BuildingName" class="form-control" />
                 <span asp-validation-for="BuildingName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Created" class="control-label"></label>
-                <input asp-for="Created" class="form-control" />
-                <span asp-validation-for="Created" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Updated" class="control-label"></label>
-                <input asp-for="Updated" class="form-control" />
-                <span asp-validation-for="Updated" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="CityName" class="control-label"></label>
