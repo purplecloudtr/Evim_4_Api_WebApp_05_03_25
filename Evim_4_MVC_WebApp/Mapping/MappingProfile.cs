@@ -23,6 +23,7 @@ namespace Evim_4_MVC_WebApp.Mapping
 
             CreateMap<HomeListViewModel, HomeListDto>().ReverseMap();
             CreateMap<SituationViewModel, SituationDto>().ReverseMap();
+            CreateMap<Situation, SituationDto>().ReverseMap();
             CreateMap<HomeListDto, HomeList>().ReverseMap();
 
 

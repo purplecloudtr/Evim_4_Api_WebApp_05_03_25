@@ -1,4 +1,6 @@
-﻿using Evim_4_Api_WebApp.IServices;
+﻿using AutoMapper;
+using Evim_4_Api_WebApp.IServices;
+using Evim_4_MVC_WebApp.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Evim_4_MVC_WebApp.ViewComponents
@@ -8,11 +10,13 @@ namespace Evim_4_MVC_WebApp.ViewComponents
     {
 
         private readonly ISituationService _situationService;
+        private readonly IMapper _mapper;
 
-        public SituationViewComponent(ISituationService situationService)
+        public SituationViewComponent(ISituationService situationService, IMapper mapper)
 
         {
             _situationService = situationService;
+            _mapper = mapper;
         }
 
         public async Task<IViewComponentResult> InvokeAsync()
@@ -20,11 +24,7 @@ namespace Evim_4_MVC_WebApp.ViewComponents
         {
             var situations = await _situationService.GetAll();
 
-            return View(situations);
-
-
+            return View(_mapper.Map<List<SituationViewModel>>(situations));
         }
-
-
     }
 }
