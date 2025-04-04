@@ -191,6 +191,7 @@ namespace Evim_4_Api_WebApp.Data
         {
             optionsBuilder
                 .UseSqlServer("Data Source=HPTUGSAH\\MSSQL2019;Initial Catalog=Evim4Db;User ID=sa;Password=54321;Trust Server Certificate=True")
+                //.UseSqlServer("data source=NOCVESASUS\\SQLEXPRESS; Initial Catalog=Evim4Db;Integrated Security=True;Trust Server Certificate=True")
                 .ConfigureWarnings(warnings => warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
         }
 
