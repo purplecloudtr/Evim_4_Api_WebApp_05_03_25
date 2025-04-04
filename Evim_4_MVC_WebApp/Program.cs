@@ -2,9 +2,9 @@ using Evim_4_Api_WebApp.Data;
 using Evim_4_Api_WebApp.Identity;
 using Evim_4_Api_WebApp.IRepositories;
 using Evim_4_Api_WebApp.IServices;
-using Evim_4_Api_WebApp.Mapping;
 using Evim_4_Api_WebApp.Repositories;
 using Evim_4_Api_WebApp.Services;
+using Evim_4_MVC_WebApp.Mapping;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +31,8 @@ builder.Services.AddIdentity<AppUser, AppRole>().AddEntityFrameworkStores<Evim4D
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IHomeListService, HomeListService>();
+builder.Services.AddScoped<ISituationService, SituationService>();
+builder.Services.AddScoped<ISituationRepository, SituationRepository>();
 builder.Services.AddScoped<IHomeListRepository, HomeListRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>(); // IAuthService'i ekle
 builder.Services.AddHttpContextAccessor();

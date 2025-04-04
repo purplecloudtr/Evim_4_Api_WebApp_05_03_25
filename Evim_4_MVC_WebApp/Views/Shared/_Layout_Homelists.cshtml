@@ -7,287 +7,319 @@
 <head>
     <title>Homelists_Layout_TEST </title>
     <meta name="format-detection" content="telephone=no">
-    <meta name="viewport" content="width=device-width height=device-height initial-scale=1.0 maximum-scale=1.0 user-scalable=0"> 
+    <meta name="viewport" content="width=device-width height=device-height initial-scale=1.0 maximum-scale=1.0 user-scalable=0">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta charset="utf-8">
 
 
     <script>
-		addEventListener("load", function () {
-			setTimeout(hideURLbar, 0);
-		}, false);
+        addEventListener("load", function () {
+            setTimeout(hideURLbar, 0);
+        }, false);
 
-		function hideURLbar() {
-			window.scrollTo(0, 1);
-		}
-	</script>
+        function hideURLbar() {
+            window.scrollTo(0, 1);
+        }
+    </script>
 
     <link href="~/themes/css/bootstrap.css" rel='stylesheet' type='text/css' />
-	<link rel="stylesheet" href="~/themes/css/jquery.desoslide.css">
-	<link href="~/themes/css/style.css" rel='stylesheet' type='text/css' />
-	<link href="~/themes/css/fontawesome-all.css" rel="stylesheet">
-	<link href="//fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800"
-		  rel="stylesheet">
+    <link rel="stylesheet" href="~/themes/css/jquery.desoslide.css">
+    <link href="~/themes/css/style.css" rel='stylesheet' type='text/css' />
+    <link href="~/themes/css/fontawesome-all.css" rel="stylesheet">
+    <link href="//fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800"
+          rel="stylesheet">
 
     <link rel="icon" href="~/images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Work+Sans:300,400,500,700,800%7CPoppins:300,400,700">
     <link rel="stylesheet" href="~/css/bootstrap.css">
-    <link rel="stylesheet" href="~/css/fonts.css"> 
-     <link rel="stylesheet" href="~/css/style.css" id="main-styles-link"> 
-     <link rel="stylesheet" href="~/css/style.css"> 
-     <style>.ie-panel{display: none;background: #212121;padding: 10px 0;box-shadow: 3px 3px 5px 0 rgba(0,0,0,.3);clear: both;text-align:center;position: relative;z-index: 1;} html.ie-10 .ie-panel, html.lt-ie-10 .ie-panel {display: block;}</style>
+    <link rel="stylesheet" href="~/css/fonts.css">
+    <link rel="stylesheet" href="~/css/style.css" id="main-styles-link">
+    <link rel="stylesheet" href="~/css/style.css">
+    <style>
+        .ie-panel {
+            display: none;
+            background: #212121;
+            padding: 10px 0;
+            box-shadow: 3px 3px 5px 0 rgba(0,0,0,.3);
+            clear: both;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        html.ie-10 .ie-panel, html.lt-ie-10 .ie-panel {
+            display: block;
+        }</style>
 </head>
 <body>
-    
 
-        <div class="top-bar_sub_w3layouts container-fluid">
-			<div class="row">
-				
-       @*  <div class="preloader-logo">
+
+    <div class="top-bar_sub_w3layouts container-fluid">
+        <div class="row">
+
+            @*  <div class="preloader-logo">
             <img src="~/images/logo-default-151x44.png" alt="" width="151" height="44" srcset="~/images/logo-default-151x44.png 2x" />
         </div> *@
-        
+
+        </div>
+
+
+
+        <div class="col-md-4 top-forms text-center mt-lg-3 mt-md-1 mt-0">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <span>Hoşgeldin @User.Identity.Name</span>
+                <span class="mx-lg-4 mx-md-2  mx-1">
+                    <a asp-action="Logout" asp-controller="Account">
+                        <i class="fas fa-lock"></i> Çıkış Yap
+                    </a>
+                </span>
+            }
+            else
+            {
+                <span class="mx-lg-4 mx-md-2  mx-1">
+                    <a asp-action="Login" asp-controller="Account">
+                        <i class="fas fa-lock"></i> Üye Giriş
+                    </a>
+                </span>
+                <span>
+                    <a asp-action="Register" asp-controller="Account">
+                        <i class="far fa-user"></i> Üye Kayıt
+                    </a>
+                </span>
+            }
+
+        </div>
+
+
+
+
+        <div class="header_top" id="home">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <button class="navbar-toggler navbar-toggler-right mx-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="~/Home/Index">
+                                Home
+                                <span class="sr-only">(current)</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Home/About">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Home/Contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Article/Index">BLOG</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+                               aria-expanded="false">
+                                İlanlar
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="#"></a>
+                                <a class="dropdown-item" href="blog1.html">Standard Blog</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="blog2.html">2 Column Blog</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="blog3.html">3 Column Blog</a>
+
+                            </div>
+                        </li>
+                        @*   COMPONENT KATEGORİLER (SITUATION) DROPDOWN BAŞLANGIÇ *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+                               aria-expanded="false">
+                                Kategoriler
+                            </a>
+                            @await Component.InvokeAsync("Situation")
+                        </li>
+                        @if (User.IsInRole("Owner"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-action="Create" asp-controller="HomeList">Yeni İlan</a>
+                            </li>
+                        }
+                        @*   COMPONENT KATEGORİLER (SITUATION) DROPDOWN BİTİŞ *@
+                    </ul>
+                    <form asp-action="Index" asp-controller="Article" method="post" class="form-inline my-2 my-lg-0 header-search">
+                        <input class="form-control mr-sm-2" type="search" placeholder="Search here..." name="search" required="">
+                        <button class="btn btn1 my-2 my-sm-0" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+            </nav>
+
+        </div>
+        <!--//header-->
+
+        @*    HOMES (İLANLAR) MENÜSÜ DROPDOWN BAŞLANGIÇ*@
+
+@*         <ul class="rd-navbar-nav">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+                   aria-expanded="false">
+                    İlanlar
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="#"></a>
+                    <a class="dropdown-item" href="blog1.html">Standard Blog</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="blog2.html">2 Column Blog</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="blog3.html">3 Column Blog</a>
+
+                </div>
+            </li>
+        </ul> *@
+
+        @*   HOMES (İLANLAR) MENÜSÜ DROPDOWN BİTİŞ*@
+
+        @* <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="~/Home/Index">
+                        Home
+                        <span class="sr-only">(current)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="~/themes/about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="~/themes/contact.html">Contact</a>
+                </li>
+
+
+
+                  COMPONENT KATEGORİLER (SITUATION) DROPDOWN BAŞLANGIÇ 
+
+                <li class="nav-item dropdown active">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+                       aria-expanded="false">
+                        Kategoriler
+                    </a>
+                    @await Component.InvokeAsync("Situation")
+                </li>
+                @if (User.IsInRole("Owner"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Create" asp-controller="HomeList">Yeni İlan</a>
+                    </li>
+                }
+                *@
+
+
+                 @* COMPONENT KATEGORİLER (SITUATION) DROPDOWN BİTİŞ *@
+@*
+            </ul>
+            <form asp-action="Index" asp-controller="Article" method="post" class="form-inline my-2 my-lg-0 header-search">
+                <input class="form-control mr-sm-2" type="search" placeholder="Search here..." name="search" required="">
+                <button class="btn btn1 my-2 my-sm-0" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div> *@
+
+
     </div>
 
 
-
-    <div class="col-md-4 top-forms text-center mt-lg-3 mt-md-1 mt-0">
-					@if (User.Identity.IsAuthenticated)
-					{
-						<span>Hoşgeldin @User.Identity.Name</span>
-						<span class="mx-lg-4 mx-md-2  mx-1">
-							<a asp-action="Logout" asp-controller="Account">
-								<i class="fas fa-lock"></i> Çıkış Yap
-							</a>
-						</span>
-					}
-					else
-					{
-						<span class="mx-lg-4 mx-md-2  mx-1">
-							<a asp-action="Login" asp-controller="Account">
-								<i class="fas fa-lock"></i> Üye Giriş
-							</a>
-						</span>
-						<span>
-							<a asp-action="Register" asp-controller="Account">
-								<i class="far fa-user"></i> Üye Kayıt
-							</a>
-						</span>						
-					}
-
-	</div>
-
-
-    
-
-    <div class="header_top" id="home">
-			<nav class="navbar navbar-expand-lg navbar-light bg-light">
-				<button class="navbar-toggler navbar-toggler-right mx-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-						aria-expanded="false" aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-
-
-				<div class="collapse navbar-collapse" id="navbarSupportedContent">
-					<ul class="navbar-nav mr-auto">
-						<li class="nav-item active">
-							<a class="nav-link" href="~/Home/Index">
-								Home
-								<span class="sr-only">(current)</span>
-							</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="~/Home/About">About</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="~/Home/Contact">Contact</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="~/Article/Index">BLOG</a>
-						</li>
-					</ul>
-					<form asp-action="Index" asp-controller="Article" method="post" class="form-inline my-2 my-lg-0 header-search">
-						<input class="form-control mr-sm-2" type="search" placeholder="Search here..." name="search" required="">
-						<button class="btn btn1 my-2 my-sm-0" type="submit"><i class="fas fa-search"></i></button>
-					</form>
-				</div>
-			</nav>
-
-		</div>
-	</header>
-	<!--//header-->
-
-                                               @*    HOMES (İLANLAR) MENÜSÜ DROPDOWN BAŞLANGIÇ*@
-
-                      <ul class="rd-navbar-nav">
-                      <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
-                                   aria-expanded="false">
-                                    İlanlar
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="#"></a>
-                                    <a class="dropdown-item" href="blog1.html">Standard Blog</a>
-                                    <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="blog2.html">2 Column Blog</a>
-                                    <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="blog3.html">3 Column Blog</a>
-
-                                </div>
-                            </li>
-                            </ul>
-
-                                              @*   HOMES (İLANLAR) MENÜSÜ DROPDOWN BİTİŞ*@
-                            
-                  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-					<ul class="navbar-nav mr-auto">
-						<li class="nav-item active">
-							<a class="nav-link" href="~/Home/Index">
-								Home
-								<span class="sr-only">(current)</span>
-							</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="~/themes/about.html">About</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="~/themes/contact.html">Contact</a>
-						</li>  
-                        
-
-                            
-                            @*   COMPONENT KATEGORİLER (SITUATION) DROPDOWN BAŞLANGIÇ *@
-
-                          <li class="nav-item dropdown active">
-							<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
-							   aria-expanded="false">
-								Kategoriler
-							</a>
-							@await Component.InvokeAsync("Situation")
-						</li> 
-                        @if (User.IsInRole("Owner"))
-						{
-							<li class="nav-item">
-								<a class="nav-link" asp-action="Create" asp-controller="HomeList">Yeni İlan</a>
-							</li>
-						}
-
-
-
-                                       @*   COMPONENT KATEGORİLER (SITUATION) DROPDOWN BİTİŞ *@
-
-                      </ul>
-					<form asp-action="Index" asp-controller="Article" method="post" class="form-inline my-2 my-lg-0 header-search">
-						<input class="form-control mr-sm-2" type="search" placeholder="Search here..." name="search" required="">
-						<button class="btn btn1 my-2 my-sm-0" type="submit"><i class="fas fa-search"></i></button>
-					</form>
-				</div>
-                     
-                    
-        </nav>
-         </div>
-          </div>
-           
-   
-                     <!-- RD Navbar Nav-->              
-
-                                                    
-
-
-
-                                                            
-@*  <section class="section swiper-container swiper-slider swiper-slider-minimal" data-loop="true" data-slide-effect="fade" data-autoplay="4759" data-simulate-touch="true"> 
+    <!-- RD Navbar Nav-->
+    @*  <section class="section swiper-container swiper-slider swiper-slider-minimal" data-loop="true" data-slide-effect="fade" data-autoplay="4759" data-simulate-touch="true"> 
             <div class="swiper-wrapper">
                 <div class="swiper-slide swiper-slide_video" data-slide-bg="images/slider-minimal-slide-1-1920x968.jpg">
                     <div class="container">
                         <div class="jumbotron-classic-content">
-                            
+
                             <div class="wow-outer">
                                 <div class="title-docor-text font-weight-bold title-decorated text-uppercase wow slideInLeft text-white">Offering Diverse</div>
                             </div> *@
 
-                                                                        <!-- First Slide -->
-            
-    
-  @* <nav class="rd-navbar rd-navbar-corporate" data-layout="rd-navbar-fixed" data-sm-layout="rd-navbar-fixed" data-md-layout="rd-navbar-fixed" data-md-device-layout="rd-navbar-fixed" data-lg-layout="rd-navbar-static" data-lg-device-layout="rd-navbar-static" data-lg-stick-up="true" data-lg-stick-up-offset="118px" data-xl-layout="rd-navbar-static" data-xl-device-layout="rd-navbar-static" data-xl-stick-up="true" data-xl-stick-up-offset="118px" data-xxl-layout="rd-navbar-static" data-xxl-device-layout="rd-navbar-static" data-xxl-stick-up-offset="118px" data-xxl-stick-up="true"> *@
-  
-  <div class="banner" >
-  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-   <ol class="carousel-indicators">
-        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-    </ol> 
-    <div class="carousel-inner" role="listbox">
-        
-        
-        <div class="carousel-item active" style="background-image: url('images/1.jpg'); background-size: cover; background-position: center;">
-            <div class="carousel-caption">
-                <h3>
-                    Create the lifestyle
-                    <span>you desire</span>
-                </h3>
-                <div class="read">
-                    <a href="~/themes/single.html" class="btn btn-primary read-m">Read More</a>
+    <!-- First Slide -->
+
+
+    @* <nav class="rd-navbar rd-navbar-corporate" data-layout="rd-navbar-fixed" data-sm-layout="rd-navbar-fixed" data-md-layout="rd-navbar-fixed" data-md-device-layout="rd-navbar-fixed" data-lg-layout="rd-navbar-static" data-lg-device-layout="rd-navbar-static" data-lg-stick-up="true" data-lg-stick-up-offset="118px" data-xl-layout="rd-navbar-static" data-xl-device-layout="rd-navbar-static" data-xl-stick-up="true" data-xl-stick-up-offset="118px" data-xxl-layout="rd-navbar-static" data-xxl-device-layout="rd-navbar-static" data-xxl-stick-up-offset="118px" data-xxl-stick-up="true"> *@
+
+    <div class="banner">
+        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner" role="listbox">
+
+
+                <div class="carousel-item active" style="background-image: url('images/1.jpg'); background-size: cover; background-position: center;">
+                    <div class="carousel-caption">
+                        <h3>
+                            Create the lifestyle
+                            <span>you desire</span>
+                        </h3>
+                        <div class="read">
+                            <a href="~/themes/single.html" class="btn btn-primary read-m">Read More</a>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Second Slide -->
+                <div class="carousel-item" style="background-image: url('images/2.jpg'); background-size: cover; background-position: center;">
+                    <div class="carousel-caption">
+                        <h3>
+                            Engaging Purposeful
+                            <span>and Creative</span>
+                        </h3>
+                        <div class="read">
+                            <a href="~/themes/single.html" class="btn btn-primary read-m">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+
+
             </div>
         </div>
 
-                                                            <!-- Second Slide -->
-        <div class="carousel-item" style="background-image: url('images/2.jpg'); background-size: cover; background-position: center;">
-            <div class="carousel-caption">
-                <h3>
-                    Engaging Purposeful
-                    <span>and Creative</span>
-                </h3>
-                <div class="read">
-                    <a href="~/themes/single.html" class="btn btn-primary read-m">Read More</a>
-                </div>
-            </div>
-        </div>
-        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-			<span class="sr-only">Previous</span>
-		</a>
-		<a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-			<span class="carousel-control-next-icon" aria-hidden="true"></span>
-			<span class="sr-only">Next</span>
-		</a>
 
-
-   </div> 
-
-  
-  </header>
-    </div>
-
-
-@* <div class="swiper-pagination-outer container">
+        @* <div class="swiper-pagination-outer container">
                 <div class="swiper-pagination swiper-pagination-modern swiper-pagination-marked" data-index-bullet="true"></div>
             </div>
         </section> *@
 
-                                             @* //YENİ EKLENEN KODLAR BİTİŞ  1 *@
+        @* //YENİ EKLENEN KODLAR BİTİŞ  1 *@
 
 
 
-                
-    <div class="container" style="margin-top: 0; padding-top:0;">
-        <main role="main" class="pb-3" style="margin-top: 0; padding-top: 0;">
-            @RenderBody()
-        </main>
-    </div>
 
-                                                     @* //YENİ EKLENEN KODLAR BAŞLANGIÇ  3 *@
+        <div class="container" style="margin-top: 0; padding-top:0;">
+            <main role="main" class="pb-3" style="margin-top: 0; padding-top: 0;">
+                @RenderBody()
+            </main>
+        </div>
 
-                                                @*      1920 * 968 BOYUTLU SLIGHT RESİM *@
+        @* //YENİ EKLENEN KODLAR BAŞLANGIÇ  3 *@
 
-         @* <section class="section swiper-container swiper-slider swiper-slider-minimal" data-loop="true" data-slide-effect="fade" data-autoplay="4759" data-simulate-touch="true">
+        @*      1920 * 968 BOYUTLU SLIGHT RESİM *@
+
+        @* <section class="section swiper-container swiper-slider swiper-slider-minimal" data-loop="true" data-slide-effect="fade" data-autoplay="4759" data-simulate-touch="true">
             <div class="swiper-wrapper">  *@
 
 
-                @*<div class="swiper-slide swiper-slide_video" data-slide-bg="images/slider-minimal-slide-1-1920x968.jpg">
+        @*<div class="swiper-slide swiper-slide_video" data-slide-bg="images/slider-minimal-slide-1-1920x968.jpg">
                     <div class="container">
                         <div class="jumbotron-classic-content">
                             <div class="wow-outer">
@@ -323,18 +355,18 @@
                         </div>
                     </div>
                 </div> *@
-            
-                
-                
-               @*  </div>
+
+
+
+        @*  </div>
           </section> *@
 
-           @*  <div class="swiper-pagination-outer container">
+        @*  <div class="swiper-pagination-outer container">
                 <div class="swiper-pagination swiper-pagination-modern swiper-pagination-marked" data-index-bullet="true"></div>
             </div> *@
-        
- 
-                                                    @* POPULAR PROPERTIES *@
+
+
+        @* POPULAR PROPERTIES *@
 
 
         <section class="section novi-background section-md text-center">
@@ -400,7 +432,7 @@
 
 
 
-                                                    @* Qualified Employees *@
+        @* Qualified Employees *@
 
         <section class="section novi-background section-lg bg-gray-100">
             <div class="container">
@@ -441,7 +473,7 @@
 
 
 
-                                            @*  Residential property categories *@
+        @*  Residential property categories *@
         <!-- Services-->
         <section class="section novi-background section-lg text-center">
             <div class="container">
@@ -482,7 +514,7 @@
         </section>
 
 
-                                                         @* OUR TEAM *@
+        @* OUR TEAM *@
 
         <section class="section novi-background section-lg text-center bg-gray-100">
             <div class="container">
@@ -569,7 +601,7 @@
             </div>
         </section>
 
-                                                            @*   KAYAN YAZILAR *@
+        @*   KAYAN YAZILAR *@
 
         <section class="section novi-background section-lg text-center">
             <div class="container">
@@ -747,12 +779,12 @@
                 </div>
             </div>
 
-                                                    
+
 
 
             <div class="footer-advanced-aside">
                 <div class="container">
-            &copy; 2024 - Evim_4_MVC_WebApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    &copy; 2024 - Evim_4_MVC_WebApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
 
                     <div class="footer-advanced-layout">
                         <div>
@@ -800,7 +832,7 @@
     <script src="~/js/core.min.js"></script>
     <script src="~/js/script.js"></script>
 
-                                                              <!-- //YENİ EKLENEN KODLAR BİTİŞ 3  -->
+    <!-- //YENİ EKLENEN KODLAR BİTİŞ 3  -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
